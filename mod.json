@@ -1,0 +1,56 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "kaizx.vantamenu",
+	"name": "VantaMenuKaizXFaq",
+	"version": "v1.0.0",
+	"developer": "KaizXFaq",
+	"description": "Custom main menu backgrounds (Summer, Winter, Fire, Spring, Cherry Blossom, Galaxy) + custom image/GIF upload and many QoL features.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.0"
+	},
+	"tags": [
+		"customization",
+		"interface",
+		"utility",
+		"universal"
+	],
+	"settings": {
+		"background-theme": {
+			"type": "string",
+			"name": "Background Theme",
+			"default": "Default",
+			"one-of": [
+				"Default",
+				"Summer",
+				"Winter",
+				"Fire",
+				"Spring",
+				"Cherry Blossom",
+				"Galaxy",
+				"Custom"
+			]
+		},
+		"custom-bg-path": {
+			"type": "file",
+			"name": "Custom Image/GIF",
+			"description": "Select a custom image or GIF for the main menu background",
+			"filter": "*.png;*.jpg;*.jpeg;*.gif"
+		},
+		"enable-animated": {
+			"type": "bool",
+			"name": "Enable Animated Backgrounds",
+			"default": true
+		}
+	},
+	"resources": {
+		"sprites": [
+			"resources/*.png"
+		]
+	}
+}
