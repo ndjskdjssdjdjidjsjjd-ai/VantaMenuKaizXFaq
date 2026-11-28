@@ -1,37 +1,34 @@
-#include <Geode/Geode.hpp>
 #include <Geode/modify/MenuLayer.hpp>
-#include <Geode/binding/MenuLayer.hpp>
+#include <Geode/modify/PlayLayer.hpp>
+#include "Menu/VantaMenu.hpp"
 
-using namespace geode::prelude;
-
-class $modify(MyMenuLayer, MenuLayer) {
+class $modify(MenuLayer) {
     bool init() {
-        if (!MenuLayer::init())
-            return false;
+        if (!MenuLayer::init()) return false;
 
-        // === Background system placeholder ===
-        // You will expand this later with actual themes + custom image/GIF loading
+        // Floating button
+        if (!Mod::get()->getSettingValue<bool>("hide-menu-button")) {
+            auto btn = CCMenuItemSpriteExtra::create(
+                CCSprite::createWithSpriteFrameName("GJ_optionsBtn_001.png"),
+                this, menu_selector(MyMenuLayer::onOpenMenu)
+            );
+            btn->setID("vanta-menu-btn"_spr);
+            // position it somewhere safe
+            auto menu = CCMenu::create();
+            menu->addChild(btn);
+            menu->setPosition({50, 50});
+            this->addChild(menu);
+        }
 
-        auto winSize = CCDirector::get()->getWinSize();
-
-        // Example: simple colored background (replace with real sprites/particles/shaders later)
-        auto bg = CCLayerColor::create({30, 30, 50, 255});
-        bg->setContentSize(winSize);
-        bg->setID("vanta-custom-bg"_spr);
-        this->addChild(bg, -10);   // behind everything
-
-        // TODO:
-        // 1. Read Mod::get()->getSettingValue<std::string>("background-theme")
-        // 2. Load different particle systems / sprites / shaders for Summer, Winter, Fire, etc.
-        // 3. For "Custom" use the file path from settings and load as CCSprite or animated GIF frames
-
-        log::info("VantaMenuKaizXFaq loaded successfully!");
+        // Apply background
+        // BackgroundManager::apply(this);
 
         return true;
     }
-};
 
-// Optional: $on_mod(Loaded) if you need something on mod load
-$on_mod(Loaded) {
-    log::info("VantaMenuKaizXFaq is ready");
-}
+    void onOpenMenu(CCObject*) {
+        if (auto menu = VantaMenu::create()) {
+            menu->open();
+        }
+    }
+};
