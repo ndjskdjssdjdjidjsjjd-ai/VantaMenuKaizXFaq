@@ -8,19 +8,31 @@
 	},
 	"id": "kaizx.vantamenu",
 	"name": "VantaMenuKaizXFaq",
-	"version": "v1.0.0",
+	"version": "v1.1.0",
 	"developer": "KaizXFaq",
-	"description": "Custom main menu backgrounds (Summer, Winter, Fire, Spring, Cherry Blossom, Galaxy) + custom image/GIF upload and many QoL features.",
+	"description": "Full mod menu with backgrounds, NoClip, FPS, Speedhack, Macro bot and more.",
 	"dependencies": {
 		"geode.node-ids": ">=v1.24.0"
 	},
-	"tags": [
-		"customization",
-		"interface",
-		"utility",
-		"universal"
-	],
+	"tags": ["cheat", "gameplay", "customization", "utility"],
 	"settings": {
+		"hide-menu-button": {
+			"type": "bool",
+			"name": "Hide Menu Button",
+			"description": "Hides the floating menu button on the main menu / in levels",
+			"default": false
+		},
+		"menu-locked": {
+			"type": "bool",
+			"name": "Lock Menu Position",
+			"default": false
+		},
+		"last-tab": {
+			"type": "int",
+			"name": "Last Opened Tab",
+			"default": 0,
+			"internal": true
+		},
 		"background-theme": {
 			"type": "string",
 			"name": "Background Theme",
@@ -38,19 +50,8 @@
 		},
 		"custom-bg-path": {
 			"type": "file",
-			"name": "Custom Image/GIF",
-			"description": "Select a custom image or GIF for the main menu background",
+			"name": "Custom Background Image/GIF",
 			"filter": "*.png;*.jpg;*.jpeg;*.gif"
-		},
-		"enable-animated": {
-			"type": "bool",
-			"name": "Enable Animated Backgrounds",
-			"default": true
 		}
-	},
-	"resources": {
-		"sprites": [
-			"resources/*.png"
-		]
 	}
 }
